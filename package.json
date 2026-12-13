@@ -1,0 +1,61 @@
+{
+  "name": "seftali",
+  "productName": "Seftali",
+  "version": "1.0.0",
+  "description": "Gmail'i okuyan, ödemeleri gruplayan yarı saydam cam arayüzlü masaüstü posta istemcisi",
+  "author": "Naberbeya",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build:main": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --external:node:sqlite --outdir=dist-electron",
+    "build:renderer": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:main",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "e2e": "npm run build && npm run build:seed && node e2e/run.mjs",
+    "dist": "npm run build && electron-builder --mac dir",
+    "build:seed": "esbuild e2e/seed.ts --bundle --platform=node --format=cjs --external:electron --external:node:sqlite --outfile=dist-electron/seed.js"
+  },
+  "build": {
+    "appId": "com.naberbeya.seftali",
+    "productName": "Seftali",
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "target": "dir",
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "extendInfo": {
+        "CFBundleDisplayName": "Şeftali"
+      }
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "45.1.0"
+  },
+  "dependencies": {
+    "imapflow": "^2.9.1",
+    "mailparser": "^3.12.4",
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.64.1",
+    "typescript": "5.9",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "vue-tsc": "^3.3.13"
+  }
+}
